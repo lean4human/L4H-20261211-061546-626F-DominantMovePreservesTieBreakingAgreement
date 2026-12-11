@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061546-626F-DominantMovePreservesTieBreakingAgreement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a subtraction set $T$ and a heap of size $h$, let $O_T^{\\mathrm{FvF}}(h)$ and $O_T^{\\mathrm{AvA}}(h)$ denote the ordered pairs of equilibrium payoffs under the two conventions below. The first coordinate is the starting player's payoff and the second is the other player's payoff.\n\nLet $s_1,s_2,s_3$ be positive integers with $s_3<s_2<s_1$ and $s_1\\ge 2s_2$. Set $S=\\{s_3,s_2,s_1\\}$ and $S'=\\{s_3,s_2\\}$. Does the following implication hold for every such triple?\n\n$$\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_{S'}^{\\mathrm{FvF}}(h)=O_{S'}^{\\mathrm{AvA}}(h)\\bigr)\n\\;\\Longrightarrow\\;\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_S^{\\mathrm{FvF}}(h)=O_S^{\\mathrm{AvA}}(h)\\bigr).\n$$",
+          "title": "Bhagat–Kulkarni–Larsson–Murali Conjecture 13 on adding a dominant subtraction move",
+          "value": "The conjecture asks whether adding a move at least twice as large as the previous largest move preserves agreement between the friendly and antagonistic payoff pairs at every heap."
+        },
+        "zh": {
+          "statement": "给定减法集 $T$ 和大小为 $h$ 的石堆，记 $O_T^{\\mathrm{FvF}}(h)$ 与 $O_T^{\\mathrm{AvA}}(h)$ 为下述两种约定下的均衡收益对。第一坐标是先手的收益，第二坐标是后手的收益。\n\n设 $s_1,s_2,s_3$ 为正整数，满足 $s_3<s_2<s_1$ 且 $s_1\\ge 2s_2$。令 $S=\\{s_3,s_2,s_1\\}$、$S'=\\{s_3,s_2\\}$。对每个这样的三元组，下述蕴含是否成立？\n\n$$\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_{S'}^{\\mathrm{FvF}}(h)=O_{S'}^{\\mathrm{AvA}}(h)\\bigr)\n\\;\\Longrightarrow\\;\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_S^{\\mathrm{FvF}}(h)=O_S^{\\mathrm{AvA}}(h)\\bigr).\n$$",
+          "title": "Bhagat、Kulkarni、Larsson 与 Murali 关于加入支配性减法动作的猜想 13",
+          "value": "这个猜想问的是，在两动作减法集中加入一个至少为原最大动作两倍的新动作后，双方友善与双方对抗两种约定在每个堆大小上的收益对是否仍然相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Four, page twelve, Conjecture Thirteen. The payoff rule is Definition Two in Section Two, on pages four and five.",
+        "path": "README.md",
+        "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali posed the conjecture and gave the payoff rule in the same paper.",
+        "revision": "5b461d784697c4089cee35bd7a36469d8ae303bd",
+        "sha256": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c"
+      },
+      "state": "preparing",
+      "target_digest": "0c51c36ab85a31926d1d0ada2898fcf05b09874ce0c1862571bfe795f161d5af"
+    }
+  }
 }
