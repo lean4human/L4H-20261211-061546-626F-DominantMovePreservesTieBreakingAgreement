@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，在两动作减法集中加入一个至少为原最大动作两倍的新动作后，双方友善与双方对抗两种约定在每个堆大小上的收益对是否仍然相等。"
         }
       },
+      "review": {
+        "boundary_cases": "All terminal heaps have zero remaining payoffs for both players. A move removing exactly the current heap uses the zero-heap continuation. Equality in the dominance bound is included and every arbitrary natural heap remains in scope.",
+        "correspondence": {
+          "conclusion": "For the enlarged three-action subtraction set, the two symmetric conventions yield the same ordered pair of payoffs at every nonnegative integer heap.",
+          "correspondence": "The local natural-number recurrence builds one outcome entry per heap. Each legal removal swaps the roles in its continuation, maximizes the mover payoff and applies the common Boolean tie-breaking rule to the second component. The universal implication has exactly the source quantifier order.",
+          "definitions": "Definition Two on pages four and five defines ordered equilibrium payoffs by backward induction. Page three defines each player’s discrepancy between the two symmetric tie-breaking conventions.",
+          "hypotheses": "The three positive integer moves are in strict order, and the largest is at least twice the middle. The smaller set consisting of the other two moves has equal friendly and antagonistic payoff pairs at every heap.",
+          "reviewer": "site-review-jtDA7NV9P1nWZldxDU71s9reQjNbB063FhWJlCnY7Kg",
+          "scope": "The proposition captures the whole independent Conjecture Thirteen. The paper’s Conjecture Four, other numbered conjectures and classification questions are separately identifiable research questions.",
+          "source_statement": "Section Four on page twelve of arXiv version two of the external authors’ paper states Conjecture Thirteen, together with the strict ordering convention in the preceding sentence."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the outcome computation locally. The mathematical correspondence depends on Definition Two and the discrepancy definition in the original paper. Proposition Ten supports nonvacuity without assuming the target conclusion.",
+        "domains": "Each heap is a nonnegative integer, and the three removal sizes are distinct positive integers. The two subtraction sets are finite and each legal removal is positive and bounded by the current heap.",
+        "evidence": {
+          "audit_sha256": "1c7addf19e964958ba02eb5f23a9bfeeda9626d5286b4ad00c11330febd2d98c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02cd8b01aefce378d36fd32ab516ba06b0133ac241fb1920d0168ba63a5e3bab"
+        },
+        "nonvacuity": "Proposition Ten on page ten proves agreement for all heaps when a two-move set has larger move at least twice its smaller move. The two-move set containing one and two and the enlarged set containing one, two and four satisfy the premise and the required triple conditions.",
+        "preparer": "site-publication-5b461d784697c4089cee35bd7a36469d8ae303bd",
+        "reviewer": "site-review-jtDA7NV9P1nWZldxDU71s9reQjNbB063FhWJlCnY7Kg",
+        "source_sha256": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c",
+        "target_digest": "0c51c36ab85a31926d1d0ada2898fcf05b09874ce0c1862571bfe795f161d5af"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "5b461d784697c4089cee35bd7a36469d8ae303bd",
         "sha256": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c51c36ab85a31926d1d0ada2898fcf05b09874ce0c1862571bfe795f161d5af"
     }
   }
