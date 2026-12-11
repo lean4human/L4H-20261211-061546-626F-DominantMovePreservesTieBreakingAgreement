@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a subtraction set $T$ and a heap of size $h$, let $O_T^{\\mathrm{FvF}}(h)$ and $O_T^{\\mathrm{AvA}}(h)$ denote the ordered pairs of equilibrium payoffs under the two conventions below. The first coordinate is the starting player's payoff and the second is the other player's payoff.",
+      "id": "outcome-pair",
+      "lean_fragment": "let outcome (subtractions : List Nat) (friendly : Bool) (heap : Nat) : Nat × Nat :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two players alternate removing pebbles from a single heap. At a heap of size $h\\in\\mathbb{N}_0$, a legal move removes $s\\in T$ pebbles with $1\\le s\\le h$. Each player's payoff is the total number of pebbles they remove. A position with no legal move has remaining payoffs $(0,0)$.",
+      "id": "legal-terminal",
+      "lean_fragment": "    let history := Nat.rec (Array.empty : Array (Nat × Nat))\n      (fun currentHeap outcomes =>\n        let best := subtractions.foldl (fun (best : Nat × Nat) step =>\n          if 0 < step ∧ step ≤ currentHeap then\n            let continuation := (outcomes[currentHeap - step]?).getD (0, 0)\n            let own := step + continuation.2\n            if best.1 < own then\n              (own, continuation.1)\n            else if best.1 = own then\n              (own, if friendly then max best.2 continuation.1 else min best.2 continuation.1)\n            else\n              best\n          else\n            best) (0, 0)\n        outcomes.push best)\n      (heap + 1)\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compute the payoff pair by backward induction. If the payoff pair at heap $h-s$, in the order of the next player and then the current player, is $(a,b)$, removing $s$ gives the candidate pair $(s+b,a)$ in current-player order. The mover first maximizes their own payoff. Among moves tied for that maximum, a friendly mover maximizes the other player's payoff and an antagonistic mover minimizes it. In $\\mathrm{FvF}$ both players commit to the friendly rule throughout play. In $\\mathrm{AvA}$ both commit to the antagonistic rule throughout play.",
+      "id": "recursion-and-ties",
+      "lean_fragment": "            let continuation := (outcomes[currentHeap - step]?).getD (0, 0)\n            let own := step + continuation.2\n            if best.1 < own then\n              (own, continuation.1)\n            else if best.1 = own then\n              (own, if friendly then max best.2 continuation.1 else min best.2 continuation.1)\n            else\n              best\n          else\n            best) (0, 0)\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_1,s_2,s_3$ be positive integers with $s_3<s_2<s_1$ and $s_1\\ge 2s_2$. Set $S=\\{s_3,s_2,s_1\\}$ and $S'=\\{s_3,s_2\\}$. Does the following implication hold for every such triple?",
+      "id": "ordered-dominant-triple",
+      "lean_fragment": "∀ s₁ s₂ s₃ : Nat, 0 < s₃ → s₃ < s₂ → s₂ < s₁ → 2 * s₂ ≤ s₁ →\n    (∀ h : Nat, outcome [s₃, s₂] true h = outcome [s₃, s₂] false h) →\n    ∀ h : Nat, outcome [s₃, s₂, s₁] true h = outcome [s₃, s₂, s₁] false h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_{S'}^{\\mathrm{FvF}}(h)=O_{S'}^{\\mathrm{AvA}}(h)\\bigr)\n\\;\\Longrightarrow\\;\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_S^{\\mathrm{FvF}}(h)=O_S^{\\mathrm{AvA}}(h)\\bigr).\n$$",
+      "id": "agreement-implication",
+      "lean_fragment": "(∀ h : Nat, outcome [s₃, s₂] true h = outcome [s₃, s₂] false h) →\n    ∀ h : Nat, outcome [s₃, s₂, s₁] true h = outcome [s₃, s₂, s₁] false h",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b461d784697c4089cee35bd7a36469d8ae303bd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the full ordered payoff recurrence and the universal implication between the two-action and three-action games. A proof or disproof would settle the exact conjecture from page twelve.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali formulated Conjecture Thirteen in Section Four of Tie-breaking in self interest cumulative subtraction games, arXiv version two. The same authors defined the outcome function in Definition Two on pages four and five.",
+      "motivation": "Deterministic tie-breaking can alter the cumulative equilibrium payoffs of both players. The authors ask whether agreement for every heap in a two-move subtraction game persists when a third move at least twice the larger existing move is added.",
+      "statement": "For a subtraction set $T$ and a heap of size $h$, let $O_T^{\\mathrm{FvF}}(h)$ and $O_T^{\\mathrm{AvA}}(h)$ denote the ordered pairs of equilibrium payoffs under the two conventions below. The first coordinate is the starting player's payoff and the second is the other player's payoff.\n\nLet $s_1,s_2,s_3$ be positive integers with $s_3<s_2<s_1$ and $s_1\\ge 2s_2$. Set $S=\\{s_3,s_2,s_1\\}$ and $S'=\\{s_3,s_2\\}$. Does the following implication hold for every such triple?\n\n$$\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_{S'}^{\\mathrm{FvF}}(h)=O_{S'}^{\\mathrm{AvA}}(h)\\bigr)\n\\;\\Longrightarrow\\;\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_S^{\\mathrm{FvF}}(h)=O_S^{\\mathrm{AvA}}(h)\\bigr).\n$$",
+      "title": "Bhagat–Kulkarni–Larsson–Murali Conjecture 13 on adding a dominant subtraction move"
+    },
+    "zh": {
+      "contribution": "冻结命题完整定义有序收益对的递推，并表述两动作游戏与三动作游戏之间的全称蕴含。证明或否证这一命题将回答原论文第十二页的完整猜想。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali 在论文 Tie-breaking in self interest cumulative subtraction games 的 arXiv 第二版第四节提出猜想十三，并于第四至第五页的定义二给出收益对的计算规则。",
+      "motivation": "确定性的平局处理约定可能改变两名玩家的累计均衡收益。作者询问在原本所有堆大小均无收益差异的两动作减法游戏中，加入一个至少为原较大动作两倍的新动作后，收益一致性是否仍在每个堆大小上成立。",
+      "statement": "给定减法集 $T$ 和大小为 $h$ 的石堆，记 $O_T^{\\mathrm{FvF}}(h)$ 与 $O_T^{\\mathrm{AvA}}(h)$ 为下述两种约定下的均衡收益对。第一坐标是先手的收益，第二坐标是后手的收益。\n\n设 $s_1,s_2,s_3$ 为正整数，满足 $s_3<s_2<s_1$ 且 $s_1\\ge 2s_2$。令 $S=\\{s_3,s_2,s_1\\}$、$S'=\\{s_3,s_2\\}$。对每个这样的三元组，下述蕴含是否成立？\n\n$$\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_{S'}^{\\mathrm{FvF}}(h)=O_{S'}^{\\mathrm{AvA}}(h)\\bigr)\n\\;\\Longrightarrow\\;\n\\bigl(\\forall h\\in\\mathbb{N}_0,\\ O_S^{\\mathrm{FvF}}(h)=O_S^{\\mathrm{AvA}}(h)\\bigr).\n$$",
+      "title": "Bhagat、Kulkarni、Larsson 与 Murali 关于加入支配性减法动作的猜想 13"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061546-626F-DominantMovePreservesTieBreakingAgreement",
+  "review_scope": {
+    "boundary_cases": "All terminal heaps have zero remaining payoffs for both players. A move removing exactly the current heap uses the zero-heap continuation. Equality in the dominance bound is included and every arbitrary natural heap remains in scope.",
+    "correspondence": {
+      "conclusion": "For the enlarged three-action subtraction set, the two symmetric conventions yield the same ordered pair of payoffs at every nonnegative integer heap.",
+      "correspondence": "The local natural-number recurrence builds one outcome entry per heap. Each legal removal swaps the roles in its continuation, maximizes the mover payoff and applies the common Boolean tie-breaking rule to the second component. The universal implication has exactly the source quantifier order.",
+      "definitions": "Definition Two on pages four and five defines ordered equilibrium payoffs by backward induction. Page three defines each player’s discrepancy between the two symmetric tie-breaking conventions.",
+      "hypotheses": "The three positive integer moves are in strict order, and the largest is at least twice the middle. The smaller set consisting of the other two moves has equal friendly and antagonistic payoff pairs at every heap.",
+      "reviewer": "site-review-jtDA7NV9P1nWZldxDU71s9reQjNbB063FhWJlCnY7Kg",
+      "scope": "The proposition captures the whole independent Conjecture Thirteen. The paper’s Conjecture Four, other numbered conjectures and classification questions are separately identifiable research questions.",
+      "source_statement": "Section Four on page twelve of arXiv version two of the external authors’ paper states Conjecture Thirteen, together with the strict ordering convention in the preceding sentence."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the outcome computation locally. The mathematical correspondence depends on Definition Two and the discrepancy definition in the original paper. Proposition Ten supports nonvacuity without assuming the target conclusion.",
+    "domains": "Each heap is a nonnegative integer, and the three removal sizes are distinct positive integers. The two subtraction sets are finite and each legal removal is positive and bounded by the current heap.",
+    "nonvacuity": "Proposition Ten on page ten proves agreement for all heaps when a two-move set has larger move at least twice its smaller move. The two-move set containing one and two and the enlarged set containing one, two and four satisfy the premise and the required triple conditions.",
+    "preparer": "site-publication-5b461d784697c4089cee35bd7a36469d8ae303bd",
+    "reviewer": "site-review-jtDA7NV9P1nWZldxDU71s9reQjNbB063FhWJlCnY7Kg",
+    "source_sha256": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c",
+    "target_digest": "0c51c36ab85a31926d1d0ada2898fcf05b09874ce0c1862571bfe795f161d5af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Section Four, page twelve, Conjecture Thirteen. The payoff rule is Definition Two in Section Two, on pages four and five.",
+    "path": "README.md",
+    "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali posed the conjecture and gave the payoff rule in the same paper.",
+    "revision": "5b461d784697c4089cee35bd7a36469d8ae303bd",
+    "sha256": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c"
+  },
+  "source_digest": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c",
+  "sources": {
+    "README.md": {
+      "sha256": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let outcome (subtractions : List Nat) (friendly : Bool) (heap : Nat) : Nat × Nat :=\n    let history := Nat.rec (Array.empty : Array (Nat × Nat))\n      (fun currentHeap outcomes =>\n        let best := subtractions.foldl (fun (best : Nat × Nat) step =>\n          if 0 < step ∧ step ≤ currentHeap then\n            let continuation := (outcomes[currentHeap - step]?).getD (0, 0)\n            let own := step + continuation.2\n            if best.1 < own then\n              (own, continuation.1)\n            else if best.1 = own then\n              (own, if friendly then max best.2 continuation.1 else min best.2 continuation.1)\n            else\n              best\n          else\n            best) (0, 0)\n        outcomes.push best)\n      (heap + 1)\n    (history[heap]?).getD (0, 0)\n  ∀ s₁ s₂ s₃ : Nat, 0 < s₃ → s₃ < s₂ → s₂ < s₁ → 2 * s₂ ≤ s₁ →\n    (∀ h : Nat, outcome [s₃, s₂] true h = outcome [s₃, s₂] false h) →\n    ∀ h : Nat, outcome [s₃, s₂, s₁] true h = outcome [s₃, s₂, s₁] false h\n",
+    "state": "preparing",
+    "target_digest": "0c51c36ab85a31926d1d0ada2898fcf05b09874ce0c1862571bfe795f161d5af"
+  },
+  "target_id": "proposition"
+}

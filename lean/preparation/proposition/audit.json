@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At heap zero and every other terminal heap the fold returns the pair of zeros. At nonterminal heaps each bound-preserving positive move contributes a pair.",
+      "clause": "outcome-pair",
+      "conclusion": "Equality of the returned pairs is equality of both players’ PSPE payoffs under the two conventions, as required by the zero-discrepancy definition on page three.",
+      "definitions": "The result type is a pair of natural numbers. In the fold the first component is the current mover payoff and the second component belongs to the other player, which at the initial position are the starting and second players.",
+      "dependencies": "The local outcome function uses Mathlib natural numbers, products, arrays and lists. Definition Two supplies the mathematical specification of the ordered outcome.",
+      "hypotheses": "The list represents the active finite move set, and the Boolean chooses the fixed rule shared by both players throughout the recursion.",
+      "nonvacuity": "For instance the two-action set containing one and two has positive legal moves and outcome pairs at nonterminal heaps. Proposition Ten confirms agreement of both conventions at all its heaps.",
+      "quantifiers": "The outcome function takes a subtraction list, a common tie-breaking convention and an arbitrary natural heap. The enclosing proposition quantifies over all admissible triples and heaps.",
+      "scope_and_credit": "The source of the two-coordinate payoff model is Bhagat, Kulkarni, Larsson and Murali, Definition Two on pages four and five. The current open conjecture concerns the two symmetric conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a step equals the whole remaining heap its continuation is heap zero. Illegal steps are skipped. A heap smaller than the least step has no legal candidate and retains the zero pair.",
+      "clause": "legal-terminal",
+      "conclusion": "The initial accumulator remains the zero pair at a terminal position. At a nonterminal position every legal candidate has a strictly positive first coordinate and therefore the first such candidate replaces that accumulator.",
+      "definitions": "A valid step belongs to the subtraction list and is positive and at most the current heap. The all-zero accumulator represents no possible removal.",
+      "dependencies": "The natural-number recursion initializes an empty history, appends one entry per heap size, and uses only entries at smaller heap sizes when the guard holds.",
+      "hypotheses": "All moves in the conjecture are positive by the strict ordered triple hypothesis. The explicit guard filters any step exceeding the current heap.",
+      "nonvacuity": "The heap equal to the least allowed move admits at least that move and yields its positive payoff for the mover, so the legal branch is reachable.",
+      "quantifiers": "For each natural heap the fold ranges over the whole list of allowed removals, with a separate test of positivity and the current heap bound.",
+      "scope_and_credit": "The single-heap, positive-removal, cumulative-payoff rules follow the introduction on page one and Definition Two on page four of the external original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a nonterminal heap every legal candidate has positive first coordinate. The first valid candidate therefore replaces the sentinel even for antagonistic play. A tie of both coordinates leaves the same ordered outcome regardless of the selected action.",
+      "clause": "recursion-and-ties",
+      "conclusion": "The fold retains the higher first coordinate. When the first coordinates tie it chooses the maximum second coordinate for friendly play and the minimum for antagonistic play. This implements Definition Two exactly.",
+      "definitions": "The continuation is read at the smaller heap. Its second component is the present mover’s future payoff, so adding the step yields the first component of the candidate, while its first component becomes the candidate second component.",
+      "dependencies": "Before the iteration for a current heap the history contains one entry for each smaller heap, so the guarded lookup is in range. The final lookup follows one iteration per heap through the requested heap.",
+      "hypotheses": "Positive legal steps make the continuation strictly smaller. Swapping the players leaves each symmetric convention fixed, as stated in the paper’s definition of the dual convention.",
+      "nonvacuity": "The source’s Table One for the moves three and five gives genuinely different second-player outcomes at heap fourteen. Thus the two conventions have mathematically meaningful behavior.",
+      "quantifiers": "The calculation ranges over every legal removal at every heap, and both players use the same fixed friendly or antagonistic commitment at every stage.",
+      "scope_and_credit": "The authors define the backward induction and the dual convention in Definition Two on pages four and five. Only their two symmetric cases are needed for Conjecture Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes the case where the largest move is exactly twice the middle move. Zero moves and repeated moves are excluded by the strict positivity and ordering requirements.",
+      "clause": "ordered-dominant-triple",
+      "conclusion": "The smaller-set outcome comparison is the antecedent. The enlarged three-move comparison is the conclusion. The corresponding lists appear on their respective sides of the implication.",
+      "definitions": "The smaller set has just the two smaller moves and the larger set additionally contains the largest move. The strict order ensures the lists are faithful representations of distinct-element sets.",
+      "dependencies": "Natural-number order and multiplication express the positive integer conditions. The outcome definition within the proposition interprets both distinct finite lists with the same recurrence.",
+      "hypotheses": "The smallest move is positive, the other two are strictly larger, and twice the middle move is at most the largest move. These are the order convention and dominance bound stated on page twelve.",
+      "nonvacuity": "The triple with move sizes one, two and four satisfies the order and dominance hypotheses. Proposition Ten establishes its two-move agreement premise for every heap.",
+      "quantifiers": "The three move sizes are universally quantified natural numbers, in order from the smallest named third move to the largest named first move. Both heap quantifiers follow these hypotheses.",
+      "scope_and_credit": "This is the independent three-action Conjecture Thirteen in Section Four, page twelve, including the ordering convention in the immediately preceding paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Heap zero is covered by both natural-number quantifiers. The same quantifiers also cover arbitrarily large heaps and the equality case of the dominance condition.",
+      "clause": "agreement-implication",
+      "conclusion": "The direction is from all-heap agreement for the smaller two-action set to all-heap agreement for the enlarged three-action set. Both coordinates must agree at every heap in the conclusion.",
+      "definitions": "A zero discrepancy for both players is equivalent to equality of the two ordered outcome pairs. The discrepancy is defined as the antagonistic payoff minus the friendly payoff in the original paper.",
+      "dependencies": "The pair equality uses the local Definition Two recurrence and the paper’s discrepancy definition. Proposition Ten is evidence of satisfiable premises only, and no proof of Conjecture Thirteen is assumed in the target.",
+      "hypotheses": "The source assumes global agreement under the two conventions in the smaller set, together with the ordering and dominance conditions from the preceding clause. No further ratio restriction on the two smaller moves is imposed.",
+      "nonvacuity": "For the moves one and two, Proposition Ten establishes the antecedent for every heap. Adding four meets the triple constraints, giving an instance where the global antecedent genuinely holds.",
+      "quantifiers": "For each fixed eligible triple the premise quantifies over every natural heap. After that premise the conclusion separately quantifies over every natural heap, without coupling the two quantified variables.",
+      "scope_and_credit": "Bhagat, Kulkarni, Larsson and Murali state Conjecture Thirteen on page twelve. Their separate Conjecture Four is about coordinatewise inequalities and its existing refutation uses a four-action set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02cd8b01aefce378d36fd32ab516ba06b0133ac241fb1920d0168ba63a5e3bab",
+  "repository": "lean4human/L4H-20261211-061546-626F-DominantMovePreservesTieBreakingAgreement",
+  "reviewer_operation": "site-review-jtDA7NV9P1nWZldxDU71s9reQjNbB063FhWJlCnY7Kg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the original paper’s Section One rules and discrepancy definition, Definition Two on pages four and five, Proposition Ten on page ten, and the strict order and full Conjecture Thirteen on page twelve against the frozen README and Target.lean. Every move, terminal position, role exchange, preference, positivity condition, dominance condition, global premise and global conclusion is represented. The full proposition retains both payoff coordinates and both independent all-heap quantifiers. The source explicitly poses the conjecture and supplies no complete resolution of it in this version. The registered source and original-conjecture credit belong to the four authors. The related existing refutation of Conjecture Four concerns a different statement.",
+  "source_digest": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c",
+  "target_id": "proposition"
+}
