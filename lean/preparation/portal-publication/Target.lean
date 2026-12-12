@@ -2,7 +2,7 @@ import Mathlib
 
 def wishpool_target_prop : Prop :=
   let outcome (subtractions : List Nat) (friendly : Bool) (heap : Nat) : Nat × Nat :=
-    let history := Nat.rec (Array.empty : Array (Nat × Nat))
+    let history : Array (Nat × Nat) := Nat.rec (Array.empty : Array (Nat × Nat))
       (fun currentHeap outcomes =>
         let best := subtractions.foldl (fun (best : Nat × Nat) step =>
           if 0 < step ∧ step ≤ currentHeap then
