@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a terminal position the two coordinates are zero. At each continuation the first coordinate refers to the new mover, so its meaning follows the change of turn.",
+      "clause": "outcome-pair",
+      "conclusion": "An equality of ordered pairs compares the starting player’s total and the other player’s total separately under the two conventions, just as the two discrepancy coordinates do.",
+      "definitions": "The first payoff belongs to the player who moves at the given position, while the second belongs to the other player. Each payoff counts the pebbles taken by its owner.",
+      "dependencies": "The return type is a pair of natural numbers and the recurrence computes it directly. No external outcome or discrepancy declaration is required.",
+      "hypotheses": "The target calls the local outcome function on the two specified lists of positive, distinct moves and uses one shared convention for both players.",
+      "nonvacuity": "For a heap exactly as large as the minimum move, that move is the only legal choice in either list and yields a positive first coordinate.",
+      "quantifiers": "The outcome notation in Definition Two is evaluated for each nonnegative heap, each of the two fixed conventions and the relevant subtraction set.",
+      "scope_and_credit": "The outcome definition and the discrepancy convention come from the four original authors in Definition Two and Section One, subsection One, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Heap zero and all heaps below the least step are terminal. A step equal to the heap is allowed and uses the entry for heap zero.",
+      "clause": "legal-terminal",
+      "conclusion": "If every step fails the guard, the fold preserves its zero pair. A legal step has positive own payoff and therefore displaces that initial pair.",
+      "definitions": "One action removes pebbles from a single heap and credits the mover. A position with no legal removal contributes zero additional payoff to both players.",
+      "dependencies": "The array builds one entry for each heap starting at zero. The explicit array type supplies the expected result type for the recursor while preserving the same initial value and update.",
+      "hypotheses": "Any legal step is strictly positive and at most the current heap, so the subtracted heap is a smaller natural number whose entry already exists.",
+      "nonvacuity": "Both target lists contain the positive least move. Consequently there are terminal heaps and there are heaps at which the legal branch is taken.",
+      "quantifiers": "At each heap in the history the fold considers every listed subtraction step. The legality test expresses membership in the listed set together with a positive step no larger than the heap.",
+      "scope_and_credit": "The authors give the removal and stopping rules in the introduction, then encode the terminal payoff and legal action set in Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A strictly larger own payoff replaces both stored coordinates. Ties in both scores give the same pair, which is sufficient even when the paper’s optimizing move is nonunique.",
+      "clause": "recursion-and-ties",
+      "conclusion": "The fold first maximizes the mover’s total. When the mover’s total ties, it retains the maximum other payoff in the friendly convention and the minimum other payoff in the antagonistic convention.",
+      "definitions": "The next mover’s payoff becomes the current player’s opponent payoff. The current player adds the removed pebbles to their own continuation payoff, which is the second continuation coordinate.",
+      "dependencies": "The legal-move guard and array construction keep every continuation in bounds. Natural-number addition and comparisons implement the two successive selection criteria.",
+      "hypotheses": "Every continuation used in the fold is at a smaller heap. The next position uses the same Boolean because both symmetric conventions are fixed by the paper’s dual operation.",
+      "nonvacuity": "The paper’s Table One shows that the secondary convention can affect the second player’s payoff at heap fourteen with moves three and five.",
+      "quantifiers": "The fold compares all legal moves at each heap. The Boolean convention is held fixed throughout the recursive computation for both players.",
+      "scope_and_credit": "Definition Two and its footnote specify the payoff recurrence and the irrelevance of ties in both coordinates. The target uses the two symmetric cases needed for Conjecture Thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated steps and a zero smallest step violate the strict inequalities. A largest step equal to twice the middle step satisfies the weak dominance bound.",
+      "clause": "ordered-dominant-triple",
+      "conclusion": "Every eligible triple fixes one smaller set and one enlarged set to which the subsequent implication applies, with all-heap agreement transferred from the former to the latter.",
+      "definitions": "The large set contains the three distinct moves. The small set consists of the two smaller moves, which are the first two entries of the corresponding ascending list.",
+      "dependencies": "The strict inequalities make the list entries distinct, and the fold gives the same priority to a candidate regardless of its location in the enumeration.",
+      "hypotheses": "Positivity of the least move and strict ordering force all three moves to be positive. The Lean inequality places twice the middle move below or equal to the largest move.",
+      "nonvacuity": "The three moves one, two and four meet the order conditions and attain equality in the dominance bound. The first two also fall under Proposition Ten.",
+      "quantifiers": "Lean universally quantifies the three move sizes. The positivity, strict order and weak dominance conditions restrict exactly the triples that the authors consider.",
+      "scope_and_credit": "Section Four states the order in the paragraph before Conjecture Thirteen. The conjecture itself supplies the bound and names the smaller set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both quantifiers include zero and each heap smaller than any legal removal. The weak dominance boundary is included in the outer hypotheses.",
+      "clause": "agreement-implication",
+      "conclusion": "Under the numerical hypotheses and the smaller set’s all-heap agreement, every heap for the larger set has equal friendly and antagonistic ordered payoff pairs.",
+      "definitions": "For either move set, absence of discrepancy means that at each heap both players’ corresponding payoffs agree under the two conventions.",
+      "dependencies": "The premise and conclusion evaluate the same local recurrence with different lists. Pair equality contains exactly the two separate zero discrepancies defined in the paper.",
+      "hypotheses": "The premise requires equality at every heap for the very same smaller set obtained by dropping the largest move in the outer universally quantified triple.",
+      "nonvacuity": "Proposition Ten gives genuine two-move examples with agreement at all heaps. The numerical dominance test for the added move does not remove these examples.",
+      "quantifiers": "The premise universally binds a nonnegative heap for the two-move set. The conclusion independently universally binds a nonnegative heap for the three-move set.",
+      "scope_and_credit": "The direction of the implication is that of the original authors’ Conjecture Thirteen. Section Six, Problem Four asks a separate general classification of zero-discrepancy sets.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "458b775327856e63dc7eb73f3159918173615d0b6a5037457f398e27d32c47a5",
+  "repository": "lean4human/L4H-20261211-061546-626F-DominantMovePreservesTieBreakingAgreement",
+  "reviewer_operation": "site-review-PvxYW_BjY6TDgtjSy_ANWzVCpGOPDARoAiEuPzsVaOo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction and Definition Two specify the game, legality, terminal pair and tie rules. The definition of each discrepancy in subsection One of Section One, the strict order immediately before Conjecture Thirteen, and the conjecture itself supply all conditions and both sides of the implication. The two universal heap quantifiers compare the full payoff pair for their respective sets, so the conjecture has been represented in full.",
+  "source_digest": "53e13ded79c221712a39f1ab8eb2dbada9c36f2db60ebf527a3dd8522bd89dab",
+  "target_id": "proposition"
+}
