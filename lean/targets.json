@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，在两动作减法集中加入一个至少为原最大动作两倍的新动作后，双方友善与双方对抗两种约定在每个堆大小上的收益对是否仍然相等。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero and at any heap below the smallest move, no move passes the legal-move guard and both remaining payoffs are zero. Removing the whole heap is legal, and equality in the dominance bound is included.",
+        "correspondence": {
+          "conclusion": "The three-move set has equal ordered payoff pairs under both conventions at every nonnegative heap. The heap variable in the conclusion is bound separately from the one in the premise.",
+          "correspondence": "The local array recurrence stores the current and other players’ payoffs in that order. The lists represent the two specified sets, the Boolean selects the corresponding symmetric rule, and Lean compares both coordinates of the pair.",
+          "definitions": "The introduction specifies positive subtraction sizes, nonnegative heaps and cumulative individual payoffs. Definition Two supplies the backward recurrence and the two symmetric tie rules. Section One, subsection One, defines the discrepancy separately for each player.",
+          "hypotheses": "The largest move is at least twice the middle move. The ordering convention immediately preceding the conjecture and the positivity in the introduction govern all three moves. The smaller set must have payoff-pair equality at every nonnegative heap.",
+          "reviewer": "site-review-PvxYW_BjY6TDgtjSy_ANWzVCpGOPDARoAiEuPzsVaOo",
+          "scope": "The frozen proposition covers the full implication in the authors’ own Conjecture Thirteen. The neighboring conjectures and the general zero-discrepancy classification in Problem Four are separately stated questions.",
+          "source_statement": "Conjecture Thirteen of the fixed second arXiv version, Section Four, page twelve, asks whether the absence of a friendly versus antagonistic discrepancy passes from the two smaller moves to the three-move set."
+        },
+        "dependencies": "The target defines the outcome locally using natural numbers, pairs, lists and an array. The recurrence uses earlier heaps, and the proposition makes no reference to a prior theorem or a formal proof of the conjecture.",
+        "domains": "Move sizes and heaps are natural numbers in Lean. Strict positivity and strict ordering select exactly the triples in the paper, and natural-number heaps include zero. Each of the two strictly ordered lists enumerates its set without repetition.",
+        "evidence": {
+          "audit_sha256": "c005b163ff94bd016d42ce6389e2fe214ab2dceeeebcc16131dece4d8aea8dac",
+          "owner_pull_request": 2,
+          "proposal_sha256": "458b775327856e63dc7eb73f3159918173615d0b6a5037457f398e27d32c47a5"
+        },
+        "nonvacuity": "Proposition Ten applies to the smaller set with moves one and two and supplies agreement at every heap. Adding four meets the order and dominance hypotheses, so the antecedent can hold together with every numerical restriction.",
+        "preparer": "site-publication-2ab9786a504bff3f388fdae34a7a2cd4d2b6dc6a",
+        "reviewer": "site-review-PvxYW_BjY6TDgtjSy_ANWzVCpGOPDARoAiEuPzsVaOo",
+        "source_sha256": "53e13ded79c221712a39f1ab8eb2dbada9c36f2db60ebf527a3dd8522bd89dab",
+        "target_digest": "a96435cacdf01c87651695a7d0a3e6ff83956e90e4f1700cf3a31b9acfa03578"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "2ab9786a504bff3f388fdae34a7a2cd4d2b6dc6a",
         "sha256": "53e13ded79c221712a39f1ab8eb2dbada9c36f2db60ebf527a3dd8522bd89dab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a96435cacdf01c87651695a7d0a3e6ff83956e90e4f1700cf3a31b9acfa03578"
     }
   }
