@@ -34,11 +34,11 @@
         "locator": "Section Four, page twelve, Conjecture Thirteen. The payoff rule is Definition Two in Section Two, on pages four and five.",
         "path": "README.md",
         "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali posed the conjecture and gave the payoff rule in the same paper.",
-        "revision": "5b461d784697c4089cee35bd7a36469d8ae303bd",
-        "sha256": "d857f39a680cc288c3f0011f59e935500ca2f51714fb6c028ac2871c688d7e3c"
+        "revision": "2ab9786a504bff3f388fdae34a7a2cd4d2b6dc6a",
+        "sha256": "53e13ded79c221712a39f1ab8eb2dbada9c36f2db60ebf527a3dd8522bd89dab"
       },
       "state": "preparing",
-      "target_digest": "0c51c36ab85a31926d1d0ada2898fcf05b09874ce0c1862571bfe795f161d5af"
+      "target_digest": "a96435cacdf01c87651695a7d0a3e6ff83956e90e4f1700cf3a31b9acfa03578"
     }
   }
 }
